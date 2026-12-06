@@ -1,0 +1,1 @@
+from encadenamiento import deducidos
