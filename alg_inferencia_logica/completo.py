@@ -51,3 +51,11 @@ def consecuencias(bc):
     todos = atomos(bc)
     candidatos = set(todos)
     tabla = modelos(todos)
+
+    for fila in tabla:
+        if cumple_bc(bc, fila):
+            for atomo in set(candidatos):
+                if not fila[atomo]:
+                    candidatos.remove(atomo)
+
+    return candidatos
