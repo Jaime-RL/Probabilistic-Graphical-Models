@@ -2,5 +2,8 @@
 __pycache__/
 *.pyc
 *.csv
+*.png
+dist/
+*.egg-info/
 Thumbs.db
 desktop.ini
