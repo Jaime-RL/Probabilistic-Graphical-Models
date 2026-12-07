@@ -1,5 +1,7 @@
 """Aprendizaje de la estructura de una RB discreta como arborescencia (algoritmo de Chow-Liu)."""
 
+from collections import deque
+
 import networkx as nx
 import numpy as np
 
@@ -96,6 +98,36 @@ def arbol_recubrimiento_maximo(K: nx.Graph) -> nx.Graph:
     return arbol
 
 
+# ── Paso ➂: orientar el árbol desde una raíz (BFS) ──────────────────────────
+
+def orientar_arbol(T: nx.Graph, raiz: int = 0) -> nx.DiGraph:
+    """Arborescencia: orienta las aristas de T hacia fuera desde 'raiz' con un recorrido en anchura."""
+    explorar = deque([raiz])  # cola FIFO: nodos descubiertos pendientes de explorar
+    visitados = {raiz}        # nodos ya descubiertos (se marcan al entrar en la cola)
+
+    G = nx.DiGraph()
+    G.add_nodes_from(T.nodes())
+
+    while explorar:
+        nodo_actual = explorar.popleft()  # el primero que entró → recorrido por capas
+        for vecino in T.neighbors(nodo_actual):
+            if vecino not in visitados:  # evita volver hacia el padre
+                explorar.append(vecino)
+                visitados.add(vecino)
+                G.add_edge(nodo_actual, vecino, weight=T[nodo_actual][vecino]["weight"])  # padre → hijo
+
+    return G
+
+
+# ── Algoritmo completo ──────────────────────────────────────────────────────
+
+def chow_liu(D: np.ndarray, raiz: int = 0) -> nx.DiGraph:
+    """Algoritmo de Chow-Liu: datos D → arborescencia de máxima verosimilitud."""
+    K = construir_grafo_completo(D)    # ➀ pesos = información mutua
+    T = arbol_recubrimiento_maximo(K)  # ➁ árbol de peso máximo
+    return orientar_arbol(T, raiz)     # ➂ direccionalidad hacia fuera
+
+
 # ── Pruebas ─────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -129,6 +161,18 @@ def main() -> None:
     print("── Árbol de recubrimiento máximo  (esperado: 0–2 y una de las de ≈ 0.1887)")
     for u, v, w in T.edges(data="weight"):
         print(f"  {u} – {v}: {w:.4f}")
+
+    # Arborescencia
+    B = orientar_arbol(T, raiz=0)
+    print("── Arborescencia (raíz 0)")
+    for u, v in B.edges():
+        print(f"  {u} → {v}")
+    print(f"  flechas entrantes por nodo: {dict(B.in_degree())}  (esperado: raíz 0, resto 1)")
+
+    # Algoritmo completo en una llamada
+    print("\n── chow_liu(D, raiz=2)")
+    for u, v in chow_liu(D, raiz=2).edges():
+        print(f"  {u} → {v}")
 
 
 if __name__ == "__main__":

@@ -6,8 +6,9 @@ Done so far:
 
 1. Empirical mutual information, I(Xi; Xj | D), and the complete weighted graph K.
 2. Maximum-weight spanning tree (Kruskal with Union-Find).
+3. Orient the tree from a chosen root (BFS). `chow_liu(D, raiz)` runs all three steps.
 
-Still to do: orient the tree from a root and estimate the CPTs.
+Still to do: CPT estimation, log-likelihood, the correctness tests and the timing experiment.
 
 ```bash
 uv run alg-chowliu

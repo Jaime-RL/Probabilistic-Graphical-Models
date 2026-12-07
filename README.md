@@ -17,7 +17,7 @@ Python implementations of three algorithms for discrete Bayesian networks, writt
 
 `p3.py` learns a tree-shaped Bayesian network from data. It estimates pairwise mutual information, builds the maximum-weight spanning tree and orients it from a root. It then estimates the CPTs by maximum likelihood and computes the log-likelihood. It includes six tests (among them recovering a known tree from synthetic data and a brute-force check) and a timing experiment that saves `coste_temporal_chow_liu.png`. Uses NumPy and NetworkX.
 
-`src/alg_chowliu/` is a work-in-progress rewrite of `p3.py` as a uv package. It covers mutual information and the maximum spanning tree so far; run it with `uv run alg-chowliu`.
+`src/alg_chowliu/` is a work-in-progress rewrite of `p3.py` as a uv package. It covers the three steps of the algorithm (mutual information, maximum spanning tree, orientation) so far; run it with `uv run alg-chowliu`.
 
 ## Running
 
